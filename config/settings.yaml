@@ -1,0 +1,34 @@
+project:
+  name: "credit-risk-underwriting-engine"
+  version: "0.1.0"
+
+paths:
+  raw_dir: "data/raw"
+  parquet_dir: "data/parquet"
+  marts_dir: "data/marts"
+  duckdb_path: "data/warehouse.duckdb"
+  temp_dir: "data/tmp"
+  logs_dir: "logs"
+
+duckdb:
+  # Strict 4 GB cap so 58M+ rows never OOM on an 8 GB RAM Windows laptop
+  memory_limit: "4GB"
+  threads: 4
+  preserve_insertion_order: false
+
+business_assumptions:
+  # Illustrative policy simulation parameters (also exposed as Power BI What-If sliders)
+  lgd_pct: 0.60
+  net_performing_yield_pct: 0.16
+  manual_review_unit_cost: 500.0
+  manual_review_capacity_cap_pct: 0.15
+
+raw_tables:
+  - application_train
+  - application_test
+  - bureau
+  - bureau_balance
+  - previous_application
+  - POS_CASH_balance
+  - credit_card_balance
+  - installments_payments

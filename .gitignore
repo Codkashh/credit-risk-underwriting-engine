@@ -1,0 +1,37 @@
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets & local env
+.env
+kaggle.json
+
+# Data & Warehouse files (never commit GBs of data to Git!)
+data/raw/*
+!data/raw/.gitkeep
+data/parquet/*
+!data/parquet/.gitkeep
+data/marts/*
+!data/marts/.gitkeep
+data/tmp/*
+!data/tmp/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.csv
+*.parquet
+*.zip
+*.pbix
+
+# Keep small deterministic CI test fixtures
+!tests/fixtures/*.csv
+
+# Logs & OS clutter
+logs/
+*.log
+.DS_Store
+Thumbs.db
